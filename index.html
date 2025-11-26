@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bienvenido</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            padding: 40px;
+            max-width: 500px;
+            width: 100%;
+            animation: fadeIn 0.5s ease-in;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        h1 {
+            color: #333;
+            margin-bottom: 10px;
+            font-size: 28px;
+            text-align: center;
+        }
+
+        .subtitle {
+            color: #666;
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 14px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #555;
+            font-weight: 500;
+            font-size: 14px;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-size: 14px;
+            transition: all 0.3s ease;
+            font-family: inherit;
+        }
+
+        input:focus, select:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        button {
+            width: 100%;
+            padding: 14px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            margin-top: 10px;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(102, 126, 234, 0.3);
+        }
+
+        button:active {
+            transform: translateY(0);
+        }
+
+        .welcome-page {
+            display: none;
+            animation: fadeIn 0.5s ease-in;
+        }
+
+        .welcome-message {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .welcome-message h2 {
+            color: #333;
+            margin-bottom: 10px;
+            font-size: 32px;
+            font-weight: 700;
+        }
+
+        .welcome-message p {
+            color: #6b7280;
+            font-size: 16px;
+        }
+
+        .courses-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            margin-top: 30px;
+        }
+
+        .course-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            cursor: pointer;
+        }
+
+        .course-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+        }
+
+        .course-image {
+            width: 100%;
+            height: 180px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 60px;
+        }
+
+        .course-content {
+            padding: 20px;
+        }
+
+        .course-title {
+            font-size: 20px;
+            font-weight: 700;
+            color: #333;
+            margin-bottom: 10px;
+        }
+
+        .course-description {
+            color: #6b7280;
+            font-size: 14px;
+            line-height: 1.6;
+            margin-bottom: 15px;
+        }
+
+        .course-info {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .course-duration, .course-level {
+            font-size: 13px;
+            color: #6366f1;
+            font-weight: 600;
+        }
+
+        .course-btn {
+            width: 100%;
+            padding: 12px;
+            background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s ease;
+        }
+
+        .course-btn:hover {
+            transform: scale(1.02);
+        }
+
+        .container.courses-container {
+            max-width: 1200px;
+            padding: 40px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div id="formulario">
+            <h1>¡Bienvenido!</h1>
+            <p class="subtitle">Por favor completa el siguiente formulario para continuar</p>
+            
+            <form id="entryForm">
+                <div class="form-group">
+                    <label for="nombre">Nombre completo *</label>
+                    <input type="text" id="nombre" name="nombre" required placeholder="Ingresa tu nombre">
+                </div>
+
+                <div class="form-group">
+                    <label for="correo">Correo electrónico *</label>
+                    <input type="email" id="correo" name="correo" required placeholder="tu@email.com">
+                </div>
+
+                <div class="form-group">
+                    <label for="telefono">Teléfono *</label>
+                    <input type="tel" id="telefono" name="telefono" required placeholder="+52 123 456 7890">
+                </div>
+
+                <div class="form-group">
+                    <label for="edad">Edad *</label>
+                    <input type="number" id="edad" name="edad" required min="1" max="120" placeholder="Ingresa tu edad">
+                </div>
+
+                <div class="form-group">
+                    <label for="satisfaccion">Nivel de satisfacción *</label>
+                    <select id="satisfaccion" name="satisfaccion" required>
+                        <option value="">Selecciona una opción</option>
+                        <option value="muy-satisfecho">Muy satisfecho</option>
+                        <option value="satisfecho">Satisfecho</option>
+                        <option value="neutral">Neutral</option>
+                        <option value="insatisfecho">Insatisfecho</option>
+                        <option value="muy-insatisfecho">Muy insatisfecho</option>
+                    </select>
+                </div>
+
+                <button type="submit">Enviar formulario</button>
+            </form>
+        </div>
+
+        <div id="bienvenida" class="welcome-page">
+            <div class="welcome-message">
+                <h2>¡Bienvenido, <span id="userName"></span>!</h2>
+                <p>Explora nuestros cursos disponibles y comienza tu aprendizaje</p>
+            </div>
+            
+            <div class="courses-grid">
+                <div class="course-card">
+                    <div class="course-image">💻</div>
+                    <div class="course-content">
+                        <h3 class="course-title">Desarrollo Web Full Stack</h3>
+                        <p class="course-description">Aprende a crear aplicaciones web completas desde cero usando HTML, CSS, JavaScript, React y Node.js.</p>
+                        <div class="course-info">
+                            <span class="course-duration">⏱️ 12 semanas</span>
+                            <span class="course-level">📊 Intermedio</span>
+                        </div>
+                        <button class="course-btn" onclick="verCurso('Desarrollo Web')">Ver curso</button>
+                    </div>
+                </div>
+
+                <div class="course-card">
+                    <div class="course-image" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);">🎨</div>
+                    <div class="course-content">
+                        <h3 class="course-title">Diseño UX/UI Profesional</h3>
+                        <p class="course-description">Domina los principios del diseño de experiencia de usuario e interfaces con Figma y Adobe XD.</p>
+                        <div class="course-info">
+                            <span class="course-duration">⏱️ 8 semanas</span>
+                            <span class="course-level">📊 Principiante</span>
+                        </div>
+                        <button class="course-btn" onclick="verCurso('Diseño UX/UI')">Ver curso</button>
+                    </div>
+                </div>
+
+                <div class="course-card">
+                    <div class="course-image" style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);">🤖</div>
+                    <div class="course-content">
+                        <h3 class="course-title">Inteligencia Artificial y Machine Learning</h3>
+                        <p class="course-description">Descubre el mundo de la IA y aprende a crear modelos de aprendizaje automático con Python.</p>
+                        <div class="course-info">
+                            <span class="course-duration">⏱️ 16 semanas</span>
+                            <span class="course-level">📊 Avanzado</span>
+                        </div>
+                        <button class="course-btn" onclick="verCurso('IA y ML')">Ver curso</button>
+                    </div>
+                </div>
+
+                <div class="course-card">
+                    <div class="course-image" style="background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);">📱</div>
+                    <div class="course-content">
+                        <h3 class="course-title">Desarrollo de Apps Móviles</h3>
+                        <p class="course-description">Crea aplicaciones móviles nativas para iOS y Android usando React Native y Flutter.</p>
+                        <div class="course-info">
+                            <span class="course-duration">⏱️ 10 semanas</span>
+                            <span class="course-level">📊 Intermedio</span>
+                        </div>
+                        <button class="course-btn" onclick="verCurso('Apps Móviles')">Ver curso</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const form = document.getElementById('entryForm');
+        const formularioDiv = document.getElementById('formulario');
+        const bienvenidaDiv = document.getElementById('bienvenida');
+        const userInfoDiv = document.getElementById('userInfo');
+
+        form.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const formData = {
+                nombre: document.getElementById('nombre').value,
+                correo: document.getElementById('correo').value,
+                telefono: document.getElementById('telefono').value,
+                edad: document.getElementById('edad').value,
+                satisfaccion: document.getElementById('satisfaccion').value,
+                fecha: new Date().toISOString()
+            };
+            
+            // Deshabilitar el botón durante el envío
+            const submitBtn = form.querySelector('button[type="submit"]');
+            submitBtn.disabled = true;
+            submitBtn.textContent = 'Enviando...';
+            
+            // Enviar datos al webhook
+            fetch('http://localhost:5678/webhook-test/forma', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify(formData)
+            })
+            .then(response => {
+                console.log('Respuesta del servidor:', response.status);
+                if (response.ok) {
+                    return response.json().catch(() => ({})); // Por si no devuelve JSON
+                } else {
+                    throw new Error('Error en el servidor');
+                }
+            })
+            .then(data => {
+                console.log('Datos enviados exitosamente:', data);
+                mostrarBienvenida(formData);
+            })
+            .catch((error) => {
+                console.error('Error al enviar:', error);
+                alert('Hubo un error al enviar el formulario. Verifica que el webhook esté activo.');
+                submitBtn.disabled = false;
+                submitBtn.textContent = 'Enviar formulario';
+            });
+        });
+
+        function mostrarBienvenida(data) {
+            document.getElementById('userName').textContent = data.nombre;
+            formularioDiv.style.display = 'none';
+            bienvenidaDiv.style.display = 'block';
+            
+            // Cambiar el tamaño del contenedor para los cursos
+            document.querySelector('.container').classList.add('courses-container');
+        }
+
+        function verCurso(nombreCurso) {
+            const userData = {
+                nombre: document.getElementById('nombre').value,
+                correo: document.getElementById('correo').value,
+                curso_seleccionado: nombreCurso,
+                fecha_seleccion: new Date().toISOString()
+            };
+            
+            // Enviar selección de curso al webhook
+            fetch('http://localhost:5678/webhook-test/forma', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify(userData)
+            })
+            .then(response => {
+                console.log('Curso enviado al webhook:', response.status);
+                if (response.ok) {
+                    alert('¡Te has inscrito al curso de ' + nombreCurso + '! Pronto recibirás más información.');
+                } else {
+                    alert('Curso seleccionado: ' + nombreCurso);
+                }
+            })
+            .catch((error) => {
+                console.error('Error al enviar curso:', error);
+                alert('Curso seleccionado: ' + nombreCurso + '. Verifica tu conexión.');
+            });
+        }
+    </script>
+</body>
+</html>
